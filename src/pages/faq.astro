@@ -1,9 +1,6 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
 
-// FAQ skeleton. Add sections and questions to `sections` below; the page renders
-// each question as a collapsible item. Answers are plain HTML strings, so links
-// and <strong> work. Remove the placeholder entries as you write real ones.
 const SUPPORT_EMAIL = 'steward@theforestnetwork.earth';
 
 const sections = [
@@ -105,7 +102,7 @@ const sections = [
 
 <LegalLayout title="Frequently Asked Questions">
   <p>
-    Quick answers to common questions. Can't find yours? See <a href="/village/support">Support</a>
+    Quick answers to common questions. Can't find yours? See <a href="/village/support">Support</a>{' '}
     or email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
   </p>
 
