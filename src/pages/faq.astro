@@ -1,0 +1,152 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+
+const SUPPORT_EMAIL = 'steward@theforestnetwork.earth';
+
+const sections = [
+  {
+    heading: 'About The Forest Network',
+    items: [
+      {
+        q: 'What is The Forest Network?',
+        a: '<p>The Forest Network is a private, invite-only community for beings engaged in nature & soul work. We have mobile apps and a web app that you can use to engage in real-time chat across a range of different rooms. See <a href="/about">About</a> for the longer story.</p>',
+      },
+      {
+        q: 'What is meant by "nature & soul work?"',
+        a: '<p>"Nature & soul work" could refer to: beings engaged in reconnecting themselves and/or others back to nature for the purposes of self-healing and discovering their unique eco-niche in the earth\'s ecological system, beings engaged in embodied healing work, beings dreaming a new dream for the earth, and lots of other things.</p>',
+      },
+      {
+        q: 'Why would I want to join it?',
+        a: '<p>You might want to join us if you feel drawn to find a private community of beings that you can share your deepest dreams and longings with; feelings and experiences that have cracked your heart open.</p>',
+      },
+      {
+        q: 'I already chat with people like this on WhatsApp, Signal, Messenger, etc.; why would I want to use another app?',
+        a: `
+            <p>You might want to use The Forest Network if:</p>
+            <ul>
+              <li>You don\'t like the idea of Big Tech using what you share to further their own profit and opaque interests</li>
+              <li>You believe in open source software and privacy</li>
+              <li>You don't like having these chats split across a multitude of different apps</li>
+              <li>You want a rich, full-featured messaging experience</li>
+            </ul>
+            `,
+      },
+    ],
+  },
+  {
+    heading: 'Joining the Village',
+    items: [
+      {
+        q: 'How do I join?',
+        a: '<p>You\'re welcome to download our apps right away but you\'ll need to send us something deep in your heart before you can create an account and join us. We do this in order to maintain the sanctity of this space. Please follow the instructions at <a href="/village/join">join the Village</a>.</p>',
+      },
+      {
+        q: 'Is it free?',
+        a: '<p>It is completely free. At some point in the future, we may open it up to donations to help us offset costs.</p>',
+      },
+      {
+        q: 'What platforms is it available for?',
+        a: '<p>The Forest Network is available for iOS, macOS, iPadOS, Android, and web.</p>',
+      },
+      {
+        q: 'How do I download the apps?',
+        a: `
+            <ul>
+              <li>For Apple devices, please visit this link from your device: <a href="https://apps.apple.com/au/app/the-forest-network/id6790410243">https://apps.apple.com/au/app/the-forest-network/id6790410243</a></li>
+              <li>For Android, we are still in testing so please email <a href="mailto:openheart@theforestnetwork.earth?subject=Testing%20on%20Android">openheart@theforestnetwork.earth</a> if you\'d like to use it on this platform</li>
+              <li>For web (desktop only) please visit <a href="https://village.theforestnetwork.earth">https://village.theforestnetwork.earth</a>.</li>
+            </ul>
+          `,
+      },
+      {
+        q: 'I\'ve been using another platform for my nature & soul community/group and I would like to move it to The Forest Network',
+        a: '<p>Please <a href="mailto:trailhead@theforestnetwork.earth?subject=Moving%20my%20group%20to%20The%20Forest%20Network">email us</a> to chat more about it.</p>',
+      },
+      {
+        q: 'I feel called to help in some way, can I get involved with The Forest Network?',
+        a: `<p>Absolutely! Here are just a few ways:</p>
+            <ul>
+              <li>We have a Council that meets regularly to dream how this community might grow and are looking for beings interested in contributing</li>
+              <li>We are looking for beings with tech and software development experience to help us maintain and build this community</li>
+              <li>Share an idea you have with us!</li>
+            </ul>
+              <p>Please <a href="mailto:trailhead@theforestnetwork.earth?subject=Getting%20involved%20with%20The%20Forest%20Network">email us</a> to chat more about it and share your ideas.</p>`,
+      },
+    ],
+  },
+  {
+    heading: 'Privacy and safety',
+    items: [
+      {
+        q: 'Who can read my messages?',
+        a: '<p>Your DMs and private channels are encrypted and cannot be read by us. Public channels are unencrypted and can be read only by server admins: see the <a href="/village/privacy">Privacy Policy</a>.</p>',
+      },
+      {
+        q: 'What do you do to keep me safe from prohibited content and potential abuse by other members?',
+        a: '<p>All new members need to be approved before creating accounts with us and each one is vetted by the human beings holding this village space. Any content or user you block is hidden immediately from you and we receive an email report about this. We take action on any received reports within 24 hours. Please see the <a href="/village/terms">Terms</a> for more info.</p>',
+      },
+      {
+        q: 'What Big Tech platforms or services does The Forest Network use?',
+        a: `<ul>
+              <li>We use Cloudflare for its tunnel/published application route features</li>
+              <li>We use Google Firebase for Android push notifications (we're investigating alternatives)</li>
+              <li>We use Apple's App Store for iOS/macOS/iPadOS app distribution</li>
+              <li>We use Google's Play Store for Android app distribution (we are looking into F-Droid as well)</li>
+            </ul>
+            `,
+      },
+    ],
+  },
+];
+---
+
+<LegalLayout title="Frequently Asked Questions">
+  <p>
+    Quick answers to common questions. Can't find yours? See <a href="/village/support">Support</a>{' '}
+    or email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+  </p>
+
+  {sections.map((section) => (
+    <section class="faq-section">
+      <h2>{section.heading}</h2>
+      {section.items.map((item) => (
+        <details class="faq-item">
+          <summary>{item.q}</summary>
+          <div class="faq-answer" set:html={item.a} />
+        </details>
+      ))}
+    </section>
+  ))}
+</LegalLayout>
+
+<style>
+  .faq-item {
+    border-bottom: 1px solid rgba(212, 232, 172, 0.18);
+    padding: 0.75rem 0;
+  }
+
+  .faq-item:first-of-type {
+    border-top: 1px solid rgba(212, 232, 172, 0.18);
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+
+  summary:focus-visible {
+    outline: 2px solid #d4e8ac;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  .faq-answer {
+    margin-top: 0.75rem;
+  }
+
+  .faq-answer :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>
