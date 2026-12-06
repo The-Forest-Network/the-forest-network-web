@@ -17,7 +17,17 @@ const sections = [
       },
       {
         q: 'Why would I want to join it?',
-        a: '<p>You might want to join us if you feel drawn to find a private community of beings that you can share your deepest dreams and longings with; feelings and experiences that have cracked your heart open.</p>',
+        a: `
+           <p>You might want to join us if:</p>
+           <ul>
+              <li>You feel drawn to find a private community of beings that you can share your deepest dreams and longings with; feelings and experiences that have cracked your heart open.</li>
+              <li>You want to learn about nature & soul events happening around you</li>
+              <li>You know that this is way too big for you to carry this on your own</li>
+              <li>You have made a promise that it would kill you to break</li>
+              <li>You're traveling and want to keep in connection with your community</li>
+              <li>You're traveling to a new place and want to learn about events and meet up with soul kin there</li>
+          </ul>
+           `,
       },
       {
         q: 'I already chat with people like this on WhatsApp, Signal, Messenger, etc.; why would I want to use another app?',
@@ -27,9 +37,13 @@ const sections = [
               <li>You don\'t like the idea of Big Tech using what you share to further their own profit and opaque interests</li>
               <li>You believe in open source software and privacy</li>
               <li>You don't like having these chats split across a multitude of different apps</li>
-              <li>You want a rich, full-featured messaging experience</li>
+              <li>You want a rich, full-featured messaging experience (similar to Slack or Discord)</li>
             </ul>
             `,
+      },
+      {
+        q: 'I\'m trying to connect more with people in person; why would I want to use another app?',
+        a: '<p>We want people to be with one another in person, too! We envision The Forest Network to be useful for people making initial and ongoing connection so that their wild animal hearts <i>can</i> come together in person</p>',
       },
     ],
   },
@@ -52,7 +66,7 @@ const sections = [
         q: 'How do I download the apps?',
         a: `
             <ul>
-              <li>For Apple devices, please visit this link from your device: <a href="https://apps.apple.com/au/app/the-forest-network/id6790410243">https://apps.apple.com/au/app/the-forest-network/id6790410243</a></li>
+              <li>For Apple devices, please visit this link from your device (iPhone, Mac, or iPad): <a href="https://apps.apple.com/au/app/the-forest-network/id6790410243">https://apps.apple.com/au/app/the-forest-network/id6790410243</a></li>
               <li>For Android, we are still in testing so please email <a href="mailto:openheart@theforestnetwork.earth?subject=Testing%20on%20Android">openheart@theforestnetwork.earth</a> if you\'d like to use it on this platform</li>
               <li>For web (desktop only) please visit <a href="https://village.theforestnetwork.earth">https://village.theforestnetwork.earth</a>.</li>
             </ul>
@@ -60,7 +74,11 @@ const sections = [
       },
       {
         q: 'I\'ve been using another platform for my nature & soul community/group and I would like to move it to The Forest Network',
-        a: '<p>Please <a href="mailto:trailhead@theforestnetwork.earth?subject=Moving%20my%20group%20to%20The%20Forest%20Network">email us</a> to chat more about it.</p>',
+        a: '<p>We would love to talk to you about it! Please <a href="mailto:trailhead@theforestnetwork.earth?subject=Moving%20my%20group%20to%20The%20Forest%20Network">email us</a> to chat more.</p>',
+      },
+      {
+        q: 'We just finished a nature & soul intensive or training; can The Forest Network hold a space for our group?',
+        a: '<p>Absolutely. Please <a href="mailto:trailhead@theforestnetwork.earth?subject=Using%20The%20Forest%20Network%20for%20my%20group">email us</a> to chat more.</p>',
       },
       {
         q: 'I feel called to help in some way, can I get involved with The Forest Network?',
@@ -102,7 +120,7 @@ const sections = [
 
 <LegalLayout title="Frequently Asked Questions">
   <p>
-    Quick answers to common questions. Can't find yours? See <a href="/village/support">Support</a>{' '}
+    Here's some answers to common questions. For more info please visit <a href="/village/support">Support</a>{' '}
     or email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
   </p>
 
