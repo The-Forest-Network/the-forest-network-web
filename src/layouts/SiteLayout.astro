@@ -8,13 +8,15 @@ interface Props {
   title: string;
   description?: string;
   logoSize?: 'large' | 'small';
+  // Asks search engines to leave the page out of their results.
+  noindex?: boolean;
 }
 
 const SITE_NAME = 'The Forest Network';
 const DEFAULT_DESCRIPTION =
   'A place to connect across the galaxies; to seek solace and deepen into the Mystery… with others.';
 
-const { title, description = DEFAULT_DESCRIPTION, logoSize = 'small' } = Astro.props;
+const { title, description = DEFAULT_DESCRIPTION, logoSize = 'small', noindex = false } = Astro.props;
 
 // The home page is titled just the site name; other pages read "Page · Site".
 const fullTitle = title === SITE_NAME ? SITE_NAME : `${title} · ${SITE_NAME}`;
@@ -45,6 +47,7 @@ const fontFaceCSS = `
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={description} />
     <link rel="canonical" href={pageUrl} />
     <meta property="og:type" content="website" />
