@@ -1,0 +1,146 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+
+// Started as a copy of ../join.astro for allies. The two are edited separately,
+// so changes to shared wording or styles need making in both.
+---
+
+<SiteLayout title="Join the Village" noindex>
+  <article class="site-panel prose">
+
+  <section id="poem">
+    <div>
+      <p class="poem">
+        we need but a place<br />
+        to come back to<br />
+        every so often;<br />
+        a small home for us<br />
+        to come together;<br />
+        the relief of breathing<br />
+        as one, for a while,<br />
+        holding and being held;<br />
+        humming, too, as one<br />
+        until we remember<br />
+        who we are, or could be.<br />
+        so that we can fly off<br />
+        again, out into the world<br />
+        where things are now<br />
+        so achingly, unnervingly,<br />
+        coming apart.
+      </p>
+      <p class="attribution">Moon Song, &ldquo;the starling box&rdquo;</p>
+    </div>
+  </section>
+
+  <section id="calling">
+    <div>
+      <p>
+        The Earth has been calling her
+        human children to remember how
+        to be in relation
+        to all things;
+        to be in deep relation to
+        ourselves and other human beings
+        and the more-than-human beings
+        we share this corner of the
+        galaxy with.
+      </p>
+      <p>
+        The Forest Network is a place
+        where you can connect across
+        the galaxies.
+        It is a place in
+        which you can seek solace;
+        a
+        place where you can deepen into
+        the Mystery&hellip; with others.
+        Where you can dream and explore
+        all that is and all that can be.
+      </p>
+      <p>
+        This Village will be
+        unintentional, it will be
+        uncertain, allowing new forms
+        of being to arise; it is a place
+        where villagers are open to
+        the eddies of mystery;
+        where we
+        can allow the Village itself to
+        be a participating being
+        in the
+        creation of the village tapestry
+        within the global tapestry.
+      </p>
+    </div>
+  </section>
+
+  <section id="invitation">
+    <div>
+      <p>
+        If this invitation calls to your heart, please let us know you'd like to join at{' '}
+        <a class="write-link" href=mailto:trailhead@theforestnetwork.earth?subject=I%20would%20like%20to%20join%20The%20Forest%20Network>trailhead@theforestnetwork.earth</a>{' '}
+        and we'll respond back to you with more info. Please also tell us where you heard about us.
+      </p>
+      <p>
+        In the meantime, you might feel more into what&rsquo;s drawing you
+        through the mycelium and into The Forest Network, and what you could contribute to the Village.
+      </p>
+      <p>
+        <b><i>Note: This step is needed to come into the Village, even if you've downloaded the mobile apps already.
+        We have erected this village gate to protect the intentions, purpose, and solidarity of our
+        villagers.</i></b>
+      </p>
+      <p>For more information, please visit our <a href="/faq">FAQ</a>—it has lots of useful info!
+      </p>
+      <p>If you have any questions, please don&rsquo;t hesitate to write to <a class="write-link"
+        href="mailto:steward@theforestnetwork.earth?subject=Join%20the%20Village%20question"
+        >steward@theforestnetwork.earth</a>. We would truly love to hear from you.
+      </p>
+    </div>
+  </section>
+  </article>
+</SiteLayout>
+
+<style>
+  .prose section + section {
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(212, 232, 172, 0.2);
+  }
+
+  .prose p,
+  .prose li {
+    font-size: clamp(1.1rem, 2vw, 1.25rem);
+    line-height: 1.7;
+  }
+
+  .prose p {
+    margin-bottom: 1.25rem;
+  }
+
+  .prose ul {
+    margin: 0 0 1.25rem;
+    padding-left: 1.5rem;
+  }
+
+  .prose li {
+    margin-bottom: 0.3rem;
+  }
+
+  .poem {
+    font-style: italic;
+    text-align: center;
+    font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+  }
+
+  .attribution {
+    text-align: center;
+    letter-spacing: 0.08em;
+    color: #d4e8ac;
+  }
+
+  .write-link {
+    font-size: clamp(1.1rem, 2vw, 1.25rem);
+    font-weight: 400;
+  }
+</style>
