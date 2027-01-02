@@ -1,0 +1,58 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+// GitHub Pages shows this for any address that doesn't exist. Our sign-in site has
+// its own copy, in the-forest-network-mas-branding.
+---
+
+<SiteLayout title="Page not found" noindex>
+  <div class="not-found">
+    <img src="/404.svg" alt="404" width="768" height="350" />
+    <h1>Page not found</h1>
+    <p>The page you were looking for doesn&rsquo;t exist or has been moved.</p>
+    <a class="pill" href="/">Go back to the homepage</a>
+  </div>
+</SiteLayout>
+
+<style>
+  .not-found {
+    width: 100%;
+    max-width: 44rem;
+    margin: auto 0;
+    text-align: center;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.9);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: 40rem;
+    height: auto;
+    margin: 0 auto 1.25rem;
+    filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.65));
+  }
+
+  h1 {
+    font-size: clamp(1.6rem, 3.6vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1.45;
+  }
+
+  .pill {
+    display: inline-block;
+    margin-top: 1.75rem;
+    padding: 0.7rem 1.8rem;
+    font-size: 1.05rem;
+    letter-spacing: 0.1em;
+    color: #0b1208;
+    background: #d4e8ac;
+    border-radius: 999px;
+    text-decoration: none;
+    text-shadow: none;
+  }
+
+  .pill:hover {
+    color: #0b1208;
+    background: #fff;
+  }
+</style>
