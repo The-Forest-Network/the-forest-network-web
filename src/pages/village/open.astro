@@ -36,10 +36,14 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     const links = chatLinks(location.hash, location.origin + location.pathname);
     const device = platform(navigator);
     const inApp = links !== null && device !== 'web';
+    // Android comes back with this when the app it was told to open isn't installed.
+    const missing = device === 'android' && new URLSearchParams(location.search).get('app') === 'missing';
 
     byId('heading').textContent = links ? 'Open your conversation' : 'We couldn’t find that conversation';
     byId('intro').textContent = links
-      ? 'Your conversation is waiting in The Forest Network.'
+      ? missing
+        ? 'That app doesn’t seem to be installed on this phone.'
+        : 'Your conversation is waiting in The Forest Network.'
       : device === 'web'
         ? 'The link may be incomplete. You can still find your messages in The Forest Network.'
         : 'The link may be incomplete. Open The Forest Network app to find your messages.';

@@ -12,10 +12,10 @@ const IOS_SCHEME = 'earth.theforestnetwork.village';
 const CHAT = /^#\/room\/(![\w.~+/=:-]+?)(?:\/(\$[\w.~+/=:-]+))?$/;
 
 // Names our package, so Element X can't take the link. Without that app the browser
-// goes back to the page, which says how to get it.
+// goes back to the page, marked so that it can say the app is missing.
 const androidLink = (androidPackage, target, page) =>
   `intent://room/${target}#Intent;scheme=element;package=${androidPackage};` +
-  `S.browser_fallback_url=${encodeURIComponent(`${page}#/room/${target}`)};end`;
+  `S.browser_fallback_url=${encodeURIComponent(`${page}?app=missing#/room/${target}`)};end`;
 
 /**
  * The links for a chat, or null if the address doesn't name one.

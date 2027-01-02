@@ -12,7 +12,7 @@ test('a message link opens our Android app by name, and comes back to the page w
   assert.equal(
     android,
     `intent://room/${ROOM}/${EVENT}#Intent;scheme=element;package=earth.theforestnetwork.village.android;` +
-      `S.browser_fallback_url=${encodeURIComponent(`https://theforestnetwork.earth/village/open/#/room/${ROOM}/${EVENT}`)};end`,
+      `S.browser_fallback_url=${encodeURIComponent(`https://theforestnetwork.earth/village/open/?app=missing#/room/${ROOM}/${EVENT}`)};end`,
   );
 });
 
