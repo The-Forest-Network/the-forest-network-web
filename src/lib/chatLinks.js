@@ -13,8 +13,8 @@ const CHAT = /^#\/room\/(![\w.~+/=:-]+?)(?:\/(\$[\w.~+/=:-]+))?$/;
 
 // Names our package, so Element X can't take the link. Without that app the browser
 // goes back to the page, marked so that it can say the app is missing.
-const androidLink = (androidPackage, target, page) =>
-  `intent://room/${target}#Intent;scheme=element;package=${androidPackage};` +
+const androidLink = (target, page) =>
+  `intent://room/${target}#Intent;scheme=element;package=${ANDROID_PACKAGE};` +
   `S.browser_fallback_url=${encodeURIComponent(`${page}?app=missing#/room/${target}`)};end`;
 
 /**
@@ -37,9 +37,7 @@ export function chatLinks(hash, page) {
   return {
     // For computers only: the web client doesn't support phones or tablets.
     web: `${WEB_CLIENT}/#/room/${target}`,
-    android: androidLink(ANDROID_PACKAGE, target, page),
-    // The builds testers install from our builds page are a separate app.
-    androidDebug: androidLink(`${ANDROID_PACKAGE}.debug`, target, page),
+    android: androidLink(target, page),
     // Our app's own scheme, as iOS gives matrix: links to Element X if it's installed.
     // App versions that can't read the room treat the rest as a sign-in link, which
     // they ignore, so the app just opens. Without that part they may reopen a link

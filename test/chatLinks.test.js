@@ -16,12 +16,6 @@ test('a message link opens our Android app by name, and comes back to the page w
   );
 });
 
-test('testers can open the debug build, which is a separate app', () => {
-  const { android, androidDebug } = chatLinks(`#/room/${ROOM}/${EVENT}`);
-  assert.equal(androidDebug, android.replace('village.android;', 'village.android.debug;'));
-  assert.notEqual(androidDebug, android);
-});
-
 test('a message link uses our own scheme on iOS, so Element X can\'t take it', () => {
   assert.equal(
     chatLinks(`#/room/${ROOM}/${EVENT}`).ios,
