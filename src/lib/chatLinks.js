@@ -4,7 +4,6 @@
 // the # never leaves the browser, so our web host doesn't see which room it is.
 
 const WEB_CLIENT = 'https://village.theforestnetwork.earth';
-const THIS_PAGE = 'https://theforestnetwork.earth/village/open/';
 const ANDROID_PACKAGE = 'earth.theforestnetwork.village.android';
 const IOS_SCHEME = 'earth.theforestnetwork.village';
 
@@ -12,8 +11,18 @@ const IOS_SCHEME = 'earth.theforestnetwork.village';
 // link that launches an app. Nothing here can close or extend the Android one.
 const CHAT = /^#\/room\/(![\w.~+/=:-]+?)(?:\/(\$[\w.~+/=:-]+))?$/;
 
-/** The links for a chat, or null if the address doesn't name one. */
-export function chatLinks(hash) {
+// Names our package, so Element X can't take the link. Without that app the browser
+// goes back to the page, which says how to get it.
+const androidLink = (androidPackage, target, page) =>
+  `intent://room/${target}#Intent;scheme=element;package=${androidPackage};` +
+  `S.browser_fallback_url=${encodeURIComponent(`${page}#/room/${target}`)};end`;
+
+/**
+ * The links for a chat, or null if the address doesn't name one.
+ * @param {string} hash the part of the address from the # on
+ * @param {string} page the address of the page itself, without that part
+ */
+export function chatLinks(hash, page) {
   let decoded;
   try {
     decoded = decodeURIComponent(hash);
@@ -28,11 +37,9 @@ export function chatLinks(hash) {
   return {
     // For computers only: the web client doesn't support phones or tablets.
     web: `${WEB_CLIENT}/#/room/${target}`,
-    // Names our package, so Element X can't take the link. Without
-    // the app it comes back here, where the page says how to get it.
-    android:
-      `intent://room/${target}#Intent;scheme=element;package=${ANDROID_PACKAGE};` +
-      `S.browser_fallback_url=${encodeURIComponent(`${THIS_PAGE}#/room/${target}`)};end`,
+    android: androidLink(ANDROID_PACKAGE, target, page),
+    // The builds testers install from our builds page are a separate app.
+    androidDebug: androidLink(`${ANDROID_PACKAGE}.debug`, target, page),
     // Our app's own scheme, as iOS gives matrix: links to Element X if it's installed.
     // App versions that can't read the room treat the rest as a sign-in link, which
     // they ignore, so the app just opens. Without that part they may reopen a link

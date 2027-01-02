@@ -14,6 +14,9 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
       <a id="app" class="pill" href="https://village.theforestnetwork.earth" hidden>Open the app</a>
       <a id="web" class="pill" href="https://village.theforestnetwork.earth">Open in your browser</a>
     </p>
+    <p id="debug" class="small" hidden>
+      Using a test build? <a id="debug-link" href="https://village.theforestnetwork.earth">Open it here</a>
+    </p>
     <p id="get-android" class="small" hidden>
       Don&rsquo;t have the app yet? It&rsquo;s still in testing, so email <a href="mailto:openheart@theforestnetwork.earth?subject=Testing%20on%20Android">openheart@theforestnetwork.earth</a> to get it.
     </p>
@@ -30,7 +33,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   const byId = (id: string) => document.getElementById(id)!;
 
   function update() {
-    const links = chatLinks(location.hash);
+    const links = chatLinks(location.hash, location.origin + location.pathname);
     const device = platform(navigator);
     const inApp = links !== null && device !== 'web';
 
@@ -46,6 +49,8 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     byId('app').hidden = !inApp;
     if (inApp) byId('app').setAttribute('href', links[device]);
     byId('actions').hidden = device !== 'web' && !inApp;
+    byId('debug').hidden = !links || device !== 'android';
+    if (links) byId('debug-link').setAttribute('href', links.androidDebug);
     byId('get-android').hidden = device !== 'android';
     byId('get-ios').hidden = device !== 'ios';
   }

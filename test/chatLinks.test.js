@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { chatLinks, platform } from '../src/lib/chatLinks.js';
+import { chatLinks as linksFor, platform } from '../src/lib/chatLinks.js';
 
 const ROOM = '!abcDEF123:theforestnetwork.earth';
 const EVENT = '$a-b_c123';
+const PAGE = 'https://theforestnetwork.earth/village/open/';
+const chatLinks = (hash) => linksFor(hash, PAGE);
 
 test('a message link opens our Android app by name, and comes back to the page without it', () => {
   const { android } = chatLinks(`#/room/${ROOM}/${EVENT}`);
@@ -12,6 +14,12 @@ test('a message link opens our Android app by name, and comes back to the page w
     `intent://room/${ROOM}/${EVENT}#Intent;scheme=element;package=earth.theforestnetwork.village.android;` +
       `S.browser_fallback_url=${encodeURIComponent(`https://theforestnetwork.earth/village/open/#/room/${ROOM}/${EVENT}`)};end`,
   );
+});
+
+test('testers can open the debug build, which is a separate app', () => {
+  const { android, androidDebug } = chatLinks(`#/room/${ROOM}/${EVENT}`);
+  assert.equal(androidDebug, android.replace('village.android;', 'village.android.debug;'));
+  assert.notEqual(androidDebug, android);
 });
 
 test('a message link uses our own scheme on iOS, so Element X can\'t take it', () => {
