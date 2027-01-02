@@ -1,4 +1,15 @@
 {
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["6NYJU44FZ6.earth.theforestnetwork.village"],
+        "components": [
+          { "?": { "no_universal_links": "?*" }, "exclude": true },
+          { "/": "/village/open*", "comment": "Chat links in our emails" }
+        ]
+      }
+    ]
+  },
   "webcredentials": {
     "apps": ["6NYJU44FZ6.earth.theforestnetwork.village"]
   }
