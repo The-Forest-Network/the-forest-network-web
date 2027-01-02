@@ -1,0 +1,113 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+// Where the buttons in our "you have messages" emails lead (Synapse's
+// email.client_base_url). Phones with an app version that knows this address open
+// the app straight away; everyone else gets these buttons. See src/lib/chatLinks.js.
+---
+
+<SiteLayout title="Open your conversation" noindex>
+  <div class="site-panel open">
+    <h1 id="heading">Open your conversation</h1>
+    <p id="intro">Your conversation is waiting in The Forest Network.</p>
+    <p id="actions" class="actions">
+      <a id="app" class="pill" href="https://village.theforestnetwork.earth" hidden>Open the app</a>
+      <a id="web" class="pill" href="https://village.theforestnetwork.earth">Open in your browser</a>
+    </p>
+    <p id="get-android" class="small" hidden>
+      Don&rsquo;t have the app yet? It&rsquo;s still in testing, so email <a href="mailto:openheart@theforestnetwork.earth?subject=Testing%20on%20Android">openheart@theforestnetwork.earth</a> to get it.
+    </p>
+    <div id="get-ios" class="small" hidden>
+      <p>Don&rsquo;t have the app yet?</p>
+      {/* Apple's own badge. Its guidelines don't allow changing it. */}
+      <a class="badge" href="https://apps.apple.com/app/the-forest-network/id6790410243">
+        <img src="/app-store-badge.svg" alt="Download on the App Store" width="150" height="50" />
+      </a>
+    </div>
+  </div>
+</SiteLayout>
+
+<script>
+  import { chatLinks, platform } from '../../lib/chatLinks.js';
+
+  const byId = (id: string) => document.getElementById(id)!;
+
+  function update() {
+    const links = chatLinks(location.hash);
+    const device = platform(navigator);
+    const inApp = links !== null && device !== 'web';
+
+    byId('heading').textContent = links ? 'Open your conversation' : 'We couldn’t find that conversation';
+    byId('intro').textContent = links
+      ? 'Your conversation is waiting in The Forest Network.'
+      : device === 'web'
+        ? 'The link may be incomplete. You can still find your messages in The Forest Network.'
+        : 'The link may be incomplete. Open The Forest Network app to find your messages.';
+    byId('web').setAttribute('href', links?.web ?? 'https://village.theforestnetwork.earth');
+    // The web client doesn't support phones or tablets.
+    byId('web').hidden = device !== 'web';
+    byId('app').hidden = !inApp;
+    if (inApp) byId('app').setAttribute('href', links.app);
+    byId('actions').hidden = device !== 'web' && !inApp;
+    byId('get-android').hidden = device !== 'android';
+    byId('get-ios').hidden = device !== 'ios';
+  }
+
+  update();
+  addEventListener('hashchange', update);
+</script>
+
+<style>
+  .open {
+    max-width: 34rem;
+    margin: auto 0;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(1.5rem, 3.6vw, 2rem);
+    font-weight: 400;
+    line-height: 1.35;
+    margin-bottom: 0.75rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .pill {
+    padding: 0.7rem 1.8rem;
+    font-size: 1.05rem;
+    letter-spacing: 0.1em;
+    color: #0b1208;
+    background: #d4e8ac;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+
+  .pill:hover {
+    color: #0b1208;
+    background: #fff;
+  }
+
+  .open [hidden] {
+    display: none;
+  }
+
+  .small {
+    margin-top: 1.75rem;
+  }
+
+  .badge {
+    display: inline-block;
+    margin-top: 1rem;
+  }
+
+  .badge img {
+    display: block;
+  }
+</style>
