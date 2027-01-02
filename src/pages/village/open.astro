@@ -10,16 +10,17 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   <div class="site-panel open">
     <h1 id="heading">Open your conversation</h1>
     <p id="intro">Your conversation is waiting in The Forest Network.</p>
-    <p class="actions">
+    <p id="actions" class="actions">
       <a id="app" class="pill" href="https://village.theforestnetwork.earth" hidden>Open the app</a>
       <a id="web" class="pill" href="https://village.theforestnetwork.earth">Open in your browser</a>
     </p>
     <p id="get-android" class="small" hidden>
       Don&rsquo;t have the app yet? It&rsquo;s still in testing, so email <a href="mailto:openheart@theforestnetwork.earth?subject=Testing%20on%20Android">openheart@theforestnetwork.earth</a> to get it.
     </p>
-    <p id="get-ios" class="small" hidden>
-      Don&rsquo;t have the app yet? <a href="https://apps.apple.com/app/the-forest-network/id6790410243">Get it on the App Store</a>.
-    </p>
+    <div id="get-ios" class="small" hidden>
+      <p>Don&rsquo;t have the app yet?</p>
+      <p><a href="https://apps.apple.com/app/the-forest-network/id6790410243">Get it on the App Store</a></p>
+    </div>
   </div>
 </SiteLayout>
 
@@ -44,6 +45,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     byId('web').hidden = device !== 'web';
     byId('app').hidden = !inApp;
     if (inApp) byId('app').setAttribute('href', links[device]);
+    byId('actions').hidden = device !== 'web' && !inApp;
     byId('get-android').hidden = device !== 'android';
     byId('get-ios').hidden = device !== 'ios';
   }
@@ -89,11 +91,15 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     background: #fff;
   }
 
-  [hidden] {
+  .open [hidden] {
     display: none;
   }
 
   .small {
     margin-top: 1.75rem;
+  }
+
+  .small p + p {
+    margin-top: 0.75rem;
   }
 </style>
