@@ -19,7 +19,10 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     </p>
     <div id="get-ios" class="small" hidden>
       <p>Don&rsquo;t have the app yet?</p>
-      <p><a href="https://apps.apple.com/app/the-forest-network/id6790410243">Get it on the App Store</a></p>
+      {/* Apple's own badge. Its guidelines don't allow changing it. */}
+      <a class="badge" href="https://apps.apple.com/app/the-forest-network/id6790410243">
+        <img src="/app-store-badge.svg" alt="Download on the App Store" width="150" height="50" />
+      </a>
     </div>
   </div>
 </SiteLayout>
@@ -99,7 +102,12 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     margin-top: 1.75rem;
   }
 
-  .small p + p {
-    margin-top: 0.75rem;
+  .badge {
+    display: inline-block;
+    margin-top: 1rem;
+  }
+
+  .badge img {
+    display: block;
   }
 </style>
