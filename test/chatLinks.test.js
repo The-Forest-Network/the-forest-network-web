@@ -14,14 +14,17 @@ test('a message link opens our Android app by name, and comes back to the page w
   );
 });
 
-test('a message link becomes a matrix: link on iOS', () => {
-  assert.equal(chatLinks(`#/room/${ROOM}/${EVENT}`).ios, 'matrix:roomid/abcDEF123%3Atheforestnetwork.earth/e/a-b_c123');
+test('a message link uses our own scheme on iOS, so Element X can\'t take it', () => {
+  assert.equal(
+    chatLinks(`#/room/${ROOM}/${EVENT}`).ios,
+    `earth.theforestnetwork.village://mobile.element.io/?account_provider=matrix.theforestnetwork.earth#/room/${ROOM}/${EVENT}`,
+  );
 });
 
 test('a room link has no message part', () => {
   const links = chatLinks(`#/room/${ROOM}`);
   assert.equal(links.web, `https://village.theforestnetwork.earth/#/room/${ROOM}`);
-  assert.equal(links.ios, 'matrix:roomid/abcDEF123%3Atheforestnetwork.earth');
+  assert.ok(links.ios.endsWith(`#/room/${ROOM}`));
 });
 
 test('newer room IDs, which have no server name, work', () => {

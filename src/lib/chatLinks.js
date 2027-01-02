@@ -6,6 +6,7 @@
 const WEB_CLIENT = 'https://village.theforestnetwork.earth';
 const THIS_PAGE = 'https://theforestnetwork.earth/village/open/';
 const ANDROID_PACKAGE = 'earth.theforestnetwork.village.android';
+const IOS_SCHEME = 'earth.theforestnetwork.village';
 
 // Strict on purpose: anyone can write a link to this page, and these end up in a
 // link that launches an app. Nothing here can close or extend the Android one.
@@ -32,12 +33,11 @@ export function chatLinks(hash) {
     android:
       `intent://room/${target}#Intent;scheme=element;package=${ANDROID_PACKAGE};` +
       `S.browser_fallback_url=${encodeURIComponent(`${THIS_PAGE}#/room/${target}`)};end`,
-    // Shared with other Matrix apps. Released versions of ours can't open anything
-    // more specific; once the version that reads /village/open links is out, use
-    // earth.theforestnetwork.village://open#/room/<target> instead.
-    ios:
-      `matrix:roomid/${encodeURIComponent(room.slice(1))}` +
-      (event ? `/e/${encodeURIComponent(event.slice(1))}` : ''),
+    // Our app's own scheme, as iOS gives matrix: links to Element X if it's installed.
+    // App versions that can't read the room treat the rest as a sign-in link, which
+    // they ignore, so the app just opens. Without that part they may reopen a link
+    // they don't know over and over. Keep it until nobody uses 1.0.2 or earlier.
+    ios: `${IOS_SCHEME}://mobile.element.io/?account_provider=matrix.theforestnetwork.earth#/room/${target}`,
   };
 }
 
