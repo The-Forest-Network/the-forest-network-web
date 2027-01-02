@@ -4,6 +4,7 @@
 // the # never leaves the browser, so our web host doesn't see which room it is.
 
 const WEB_CLIENT = 'https://village.theforestnetwork.earth';
+const THIS_PAGE = 'https://theforestnetwork.earth/village/open/';
 const ANDROID_PACKAGE = 'earth.theforestnetwork.village.android';
 
 // Strict on purpose: anyone can write a link to this page, and these end up in a
@@ -22,14 +23,15 @@ export function chatLinks(hash) {
   if (!match) return null;
   const [, room, event] = match;
   const target = event ? `${room}/${event}` : room;
-  const web = `${WEB_CLIENT}/#/room/${target}`;
 
   return {
-    web,
-    // Names our package, so Element X can't take the link. Falls back to the web.
+    // For computers only: the web client doesn't support phones or tablets.
+    web: `${WEB_CLIENT}/#/room/${target}`,
+    // Names our package, so Element X can't take the link. Without
+    // the app it comes back here, where the page says how to get it.
     android:
       `intent://room/${target}#Intent;scheme=element;package=${ANDROID_PACKAGE};` +
-      `S.browser_fallback_url=${encodeURIComponent(web)};end`,
+      `S.browser_fallback_url=${encodeURIComponent(`${THIS_PAGE}#/room/${target}`)};end`,
     // Shared with other Matrix apps. Released versions of ours can't open anything
     // more specific; once the version that reads /village/open links is out, use
     // earth.theforestnetwork.village://open#/room/<target> instead.

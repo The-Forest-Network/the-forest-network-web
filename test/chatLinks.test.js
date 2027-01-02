@@ -5,12 +5,12 @@ import { chatLinks, platform } from '../src/lib/chatLinks.js';
 const ROOM = '!abcDEF123:theforestnetwork.earth';
 const EVENT = '$a-b_c123';
 
-test('a message link opens our Android app by name, with the web as fallback', () => {
+test('a message link opens our Android app by name, and comes back to the page without it', () => {
   const { android } = chatLinks(`#/room/${ROOM}/${EVENT}`);
   assert.equal(
     android,
     `intent://room/${ROOM}/${EVENT}#Intent;scheme=element;package=earth.theforestnetwork.village.android;` +
-      `S.browser_fallback_url=${encodeURIComponent(`https://village.theforestnetwork.earth/#/room/${ROOM}/${EVENT}`)};end`,
+      `S.browser_fallback_url=${encodeURIComponent(`https://theforestnetwork.earth/village/open/#/room/${ROOM}/${EVENT}`)};end`,
   );
 });
 
