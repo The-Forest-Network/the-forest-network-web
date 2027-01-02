@@ -30,17 +30,13 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   const byId = (id: string) => document.getElementById(id)!;
 
   function update() {
-    const links = chatLinks(location.hash, location.origin + location.pathname);
+    const links = chatLinks(location.hash);
     const device = platform(navigator);
     const inApp = links !== null && device !== 'web';
-    // Android comes back with this when the app it was told to open isn't installed.
-    const missing = device === 'android' && new URLSearchParams(location.search).get('app') === 'missing';
 
     byId('heading').textContent = links ? 'Open your conversation' : 'We couldn’t find that conversation';
     byId('intro').textContent = links
-      ? missing
-        ? 'The app doesn’t seem to be installed on this phone.'
-        : 'Your conversation is waiting in The Forest Network.'
+      ? 'Your conversation is waiting in The Forest Network.'
       : device === 'web'
         ? 'The link may be incomplete. You can still find your messages in The Forest Network.'
         : 'The link may be incomplete. Open The Forest Network app to find your messages.';
@@ -48,7 +44,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     // The web client doesn't support phones or tablets.
     byId('web').hidden = device !== 'web';
     byId('app').hidden = !inApp;
-    if (inApp) byId('app').setAttribute('href', links[device]);
+    if (inApp) byId('app').setAttribute('href', links.app);
     byId('actions').hidden = device !== 'web' && !inApp;
     byId('get-android').hidden = device !== 'android';
     byId('get-ios').hidden = device !== 'ios';

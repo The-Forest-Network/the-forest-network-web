@@ -1,32 +1,22 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { chatLinks as linksFor, platform } from '../src/lib/chatLinks.js';
+import { chatLinks, platform } from '../src/lib/chatLinks.js';
 
 const ROOM = '!abcDEF123:theforestnetwork.earth';
 const EVENT = '$a-b_c123';
-const PAGE = 'https://theforestnetwork.earth/village/open/';
-const chatLinks = (hash) => linksFor(hash, PAGE);
 
-test('a message link opens our Android app by name, and comes back to the page without it', () => {
-  const { android } = chatLinks(`#/room/${ROOM}/${EVENT}`);
-  assert.equal(
-    android,
-    `intent://room/${ROOM}/${EVENT}#Intent;scheme=element;package=earth.theforestnetwork.village.android;` +
-      `S.browser_fallback_url=${encodeURIComponent(`https://theforestnetwork.earth/village/open/?app=missing#/room/${ROOM}/${EVENT}`)};end`,
-  );
-});
-
-test('a message link uses our own scheme on iOS, so Element X can\'t take it', () => {
-  assert.equal(
-    chatLinks(`#/room/${ROOM}/${EVENT}`).ios,
-    `earth.theforestnetwork.village://mobile.element.io/?account_provider=matrix.theforestnetwork.earth#/room/${ROOM}/${EVENT}`,
-  );
+test('a message link opens the message in the app, or the web client', () => {
+  assert.deepEqual(chatLinks(`#/room/${ROOM}/${EVENT}`), {
+    app: `theforestnetwork://room/${ROOM}/${EVENT}`,
+    web: `https://village.theforestnetwork.earth/#/room/${ROOM}/${EVENT}`,
+  });
 });
 
 test('a room link has no message part', () => {
-  const links = chatLinks(`#/room/${ROOM}`);
-  assert.equal(links.web, `https://village.theforestnetwork.earth/#/room/${ROOM}`);
-  assert.ok(links.ios.endsWith(`#/room/${ROOM}`));
+  assert.deepEqual(chatLinks(`#/room/${ROOM}`), {
+    app: `theforestnetwork://room/${ROOM}`,
+    web: `https://village.theforestnetwork.earth/#/room/${ROOM}`,
+  });
 });
 
 test('newer room IDs, which have no server name, work', () => {

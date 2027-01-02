@@ -4,25 +4,15 @@
 // the # never leaves the browser, so our web host doesn't see which room it is.
 
 const WEB_CLIENT = 'https://village.theforestnetwork.earth';
-const ANDROID_PACKAGE = 'earth.theforestnetwork.village.android';
-const IOS_SCHEME = 'earth.theforestnetwork.village';
+// Registered by our iOS and Android apps.
+const APP_SCHEME = 'theforestnetwork';
 
 // Strict on purpose: anyone can write a link to this page, and these end up in a
-// link that launches an app. Nothing here can close or extend the Android one.
+// link that launches an app.
 const CHAT = /^#\/room\/(![\w.~+/=:-]+?)(?:\/(\$[\w.~+/=:-]+))?$/;
 
-// Names our package, so Element X can't take the link. Without that app the browser
-// goes back to the page, marked so that it can say the app is missing.
-const androidLink = (target, page) =>
-  `intent://room/${target}#Intent;scheme=element;package=${ANDROID_PACKAGE};` +
-  `S.browser_fallback_url=${encodeURIComponent(`${page}?app=missing#/room/${target}`)};end`;
-
-/**
- * The links for a chat, or null if the address doesn't name one.
- * @param {string} hash the part of the address from the # on
- * @param {string} page the address of the page itself, without that part
- */
-export function chatLinks(hash, page) {
+/** The links for a chat, or null if the address doesn't name one. */
+export function chatLinks(hash) {
   let decoded;
   try {
     decoded = decodeURIComponent(hash);
@@ -35,18 +25,13 @@ export function chatLinks(hash, page) {
   const target = event ? `${room}/${event}` : room;
 
   return {
+    app: `${APP_SCHEME}://room/${target}`,
     // For computers only: the web client doesn't support phones or tablets.
     web: `${WEB_CLIENT}/#/room/${target}`,
-    android: androidLink(target, page),
-    // Our app's own scheme, as iOS gives matrix: links to Element X if it's installed.
-    // App versions that can't read the room treat the rest as a sign-in link, which
-    // they ignore, so the app just opens. Without that part they may reopen a link
-    // they don't know over and over. Keep it until nobody uses 1.0.2 or earlier.
-    ios: `${IOS_SCHEME}://mobile.element.io/?account_provider=matrix.theforestnetwork.earth#/room/${target}`,
   };
 }
 
-/** Which of the links suits this device: 'android', 'ios' or 'web'. */
+/** What kind of device this is: 'android', 'ios' or 'web'. */
 export function platform({ userAgent, maxTouchPoints = 0 }) {
   if (/Android/i.test(userAgent)) return 'android';
   // iPads call themselves Macs, but no Mac has a touch screen.
